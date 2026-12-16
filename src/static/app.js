@@ -52,9 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
     themeToggleButton.querySelector(".theme-icon").textContent = isDark
       ? "☀️"
       : "🌙";
-    themeToggleButton.querySelector(".theme-label").textContent = isDark
-      ? "Light mode"
-      : "Dark mode";
+    themeToggleButton.querySelector(".theme-label").textContent = "Dark mode";
   }
 
   setTheme(localStorage.getItem("theme") === "dark" ? "dark" : "light");

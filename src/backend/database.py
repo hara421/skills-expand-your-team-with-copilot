@@ -22,9 +22,12 @@ def init_database():
 
     # Add missing activities without overwriting existing participant data
     for name, details in initial_activities.items():
+        update = {"$setOnInsert": details}
+        if name == "Manga Maniacs":
+            update["$set"] = {"description": details["description"]}
         activities_collection.update_one(
             {"_id": name},
-            {"$setOnInsert": details},
+            update,
             upsert=True
         )
             
@@ -168,7 +171,7 @@ initial_activities = {
         "participants": ["william@mergington.edu", "jacob@mergington.edu"]
     },
     "Manga Maniacs": {
-        "description": "Explore the fantastic stories of the most interesting characters from Japanese Manga (graphic novels).",
+        "description": "Step into a world of epic quests, unforgettable heroes, and unexpected plot twists! Join fellow manga fans to discover Japanese graphic novels, debate your favorite characters, and uncover the stories behind every panel.",
         "schedule": "Tuesdays, 7:00 PM",
         "schedule_details": {
             "days": ["Tuesday"],

@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const signupForm = document.getElementById("signup-form");
   const activityInput = document.getElementById("activity");
   const closeRegistrationModal = document.querySelector(".close-modal");
+  const themeToggleButton = document.getElementById("theme-toggle-button");
 
   // Search and filter elements
   const searchInput = document.getElementById("activity-search");
@@ -45,6 +46,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Authentication state
   let currentUser = null;
+
+  function setTheme(theme) {
+    const isDark = theme === "dark";
+    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+    themeToggleButton.setAttribute("aria-pressed", String(isDark));
+    themeToggleButton.querySelector(".theme-icon").textContent = isDark
+      ? "☀️"
+      : "🌙";
+    themeToggleButton.querySelector(".theme-label").textContent = "Dark mode";
+  }
+
+  setTheme(localStorage.getItem("theme") === "dark" ? "dark" : "light");
+  themeToggleButton.addEventListener("click", () => {
+    const nextTheme =
+      document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    localStorage.setItem("theme", nextTheme);
+  });
 
   // Time range mappings for the dropdown
   const timeRanges = {

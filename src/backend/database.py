@@ -18,12 +18,18 @@ def hash_password(password):
     return ph.hash(password)
 
 def init_database():
-    """Initialize database if empty"""
+    """Initialize missing activities and teacher accounts."""
 
-    # Initialize activities if empty
-    if activities_collection.count_documents({}) == 0:
-        for name, details in initial_activities.items():
-            activities_collection.insert_one({"_id": name, **details})
+    # Add missing activities without overwriting existing participant data
+    for name, details in initial_activities.items():
+        update = {"$setOnInsert": details}
+        if name == "Manga Maniacs":
+            update["$set"] = {"description": details["description"]}
+        activities_collection.update_one(
+            {"_id": name},
+            update,
+            upsert=True
+        )
             
     # Initialize teacher accounts if empty
     if teachers_collection.count_documents({}) == 0:
@@ -163,6 +169,16 @@ initial_activities = {
         },
         "max_participants": 16,
         "participants": ["william@mergington.edu", "jacob@mergington.edu"]
+    },
+    "Manga Maniacs": {
+        "description": "Step into a world of epic quests, unforgettable heroes, and unexpected plot twists! Join fellow manga fans to discover Japanese graphic novels, debate your favorite characters, and uncover the stories behind every panel.",
+        "schedule": "Tuesdays, 7:00 PM",
+        "schedule_details": {
+            "days": ["Tuesday"],
+            "start_time": "19:00"
+        },
+        "max_participants": 15,
+        "participants": []
     }
 }
 

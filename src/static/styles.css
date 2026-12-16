@@ -49,6 +49,14 @@ html[data-theme="dark"] {
   --info-light: #12343a;
 }
 
+html[data-theme="dark"] section h3,
+html[data-theme="dark"] .sidebar-filters h3,
+html[data-theme="dark"] .activity-card h4,
+html[data-theme="dark"] .participants-list h5,
+html[data-theme="dark"] #login-modal .modal-content h3 {
+  color: var(--text-primary);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
